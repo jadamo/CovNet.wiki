@@ -4,7 +4,7 @@ This page details the steps required to use `CovNet` to quickly generate covaria
 `CovNet` has been configured to emulate analytic covariance matrices of the monopole and quadrupole moments of the galaxy power spectrum in redshift space for the BOSS DR12 catalog. The code for generating these matrices was taken from `CovaPT` (https://arxiv.org/abs/1910.02914). If you would like to build an emulator for a different type of covariance, you'll need to provide your own training set to do so. Otherwise, all the scripts needed to build a training set can be found in `CovaPT.py` and `window.py`.
 
 ### Covariance window functions
-As a first step, you'll need to generate FFT kernel files of the given survey sample you want to generate covariance for. The ability to do so within `CovNet` will be released at a later data. For now, you can do so with the notebook found here: https://github.com/JayWadekar/CovaPT/blob/main/detail/Survey_Window_FFTs.ipynb. 
+As a first step, you'll need to generate FFT kernel files of the given survey sample you want to generate covariance for. The ability to do so within `CovNet` will be released at a later date. For now, you can do so with the notebook found here: https://github.com/JayWadekar/CovaPT/blob/main/detail/Survey_Window_FFTs.ipynb. 
 
 Next, you'll need to generate the covariance window kernels themselves. You can do this by running `make_window_function.py` in the scripts directory. Within this script, you will need to specify:
 * Your preferred k-bins (this choice will be used in later steps of the workflow, so make sure you're certain!)
