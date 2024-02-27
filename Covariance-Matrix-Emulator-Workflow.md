@@ -4,12 +4,16 @@ This page details the steps required to use `CovNet` to quickly generate covaria
 `CovNet` has been configured to emulate analytic covariance matrices of the monopole and quadrupole moments of the galaxy power spectrum in redshift space for the BOSS DR12 catalog. The code for generating these matrices was taken from `CovaPT` (https://arxiv.org/abs/1910.02914). If you would like to build an emulator for a different type of covariance, you'll need to provide your own training set to do so. Otherwise, all the scripts needed to build a training set can be found in `CovaPT.py` and `window.py`.
 
 ### Covariance window functions
-As a first step, you'll need to generate FFT kernel files of the given survey sample you want to generate covariance for. The ability to do so within `CovNet` will be released at a later date. For now, you can do so with the notebook found here: https://github.com/JayWadekar/CovaPT/blob/main/detail/Survey_Window_FFTs.ipynb. 
+As a first step, you will need to generate FFT kernel files of the given survey sample you want to generate covariance for. You can do this by running 'make_window_function.py' in the scripts directory with `calc_FFTs` set to True.
 
-Next, you'll need to generate the covariance window kernels themselves. You can do this by running `make_window_function.py` in the scripts directory. Within this script, you will need to specify:
+Next, you will need to calculate the window power spectra used for calculating the super-sample covariance (SSC) term. You can again do this by running 'make_window_function.py', this time setting `calc_SSC_window` to True.
+
+Finally, you can generate the window kernels for the Gaussian covariance term by running `make_window_function.py` with `calc_Gaussian_window` set to True. Within this script, you will also need to specify:
 * Your preferred k-bins (this choice will be used in later steps of the workflow, so make sure you're certain!)
 * The number of k-modes to sample during window function generation
 * The number of processors to run on (the higher, the better!)
+
+This final step can take several hours to complete on a typical desktop, so make sure you run it either on an hpc cluster, or overnight.
 
 ### Covariance matrices in bulk
 You should now be able to generate an analytic covariance matrix given an input cosmology, which you can check with the `make_single_matrix.py` script. To generate an actual training set, you should run the following script:
