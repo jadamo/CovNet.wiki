@@ -36,4 +36,4 @@ This repository has several scripts designed to train covariance emulators you c
 * To investigate the impact of your training set size on performance, you can run `optimize_datasize.py`. This script will train a series of networks of a given configuration, but with a varying training set size.
 * To optimize the transformer block of your network, you can run `optimize-transformer.py`. This script will vary several transformer block parameters to determine the optimal state for your specific case.
 
-A worked-out example of this process is also given in `covariance emulator demo.ipynb` in the notebooks directory.
+A worked-out example of this process is also given in `covariance-emulator-demo.ipynb` in the notebooks directory.
